@@ -1179,6 +1179,21 @@
       "type": "String"
     }
   }
-}
+},
+"aiAssistantTitle": "المساعد الذكي",
+"aiAssistantWelcome": "أهلًا! أنا المساعد التثقيفي الصحي من CureLink. أستطيع مشاركة معلومات عامة، لكن لا أستطيع التشخيص أو تغيير الأدوية.",
+"aiAssistantInputHint": "اكتب رسالة",
+"aiAssistantSendTooltip": "إرسال الرسالة",
+"aiAssistantEmptyMessage": "اكتب رسالة أولًا.",
+"aiAssistantRetry": "إعادة المحاولة",
+"aiAssistantErrorMissingKey": "أضف مفتاح Gemini إلى ملف .env المحلي.",
+"aiAssistantErrorInvalidKey": "مفتاح Gemini غير صالح أو أن هذا النموذج غير متاح للمشروع.",
+"aiAssistantErrorRateLimit": "تم بلوغ حد طلبات Gemini. حاول مرة أخرى لاحقًا.",
+"aiAssistantErrorServer": "خدمة Gemini غير متاحة مؤقتًا. حاول مرة أخرى لاحقًا.",
+"aiAssistantErrorNetwork": "تعذر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.",
+"aiAssistantErrorTimeout": "استغرق الطلب وقتًا طويلًا. حاول مرة أخرى.",
+"aiAssistantErrorInvalidResponse": "تعذر قراءة رد المساعد. حاول مرة أخرى.",
+"aiAssistantErrorRequest": "تعذر إرسال الرسالة. حاول مرة أخرى.",
+"aiAssistantLoading": "بانتظار رد المساعد"
   
 }

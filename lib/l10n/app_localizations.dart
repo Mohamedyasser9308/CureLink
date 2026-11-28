@@ -2413,6 +2413,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{seconds} seconds'**
   String sosSeconds(String seconds);
+
+  /// No description provided for @aiAssistantTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Assistant'**
+  String get aiAssistantTitle;
+
+  /// No description provided for @aiAssistantWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi! I\'m CureLink\'s health education assistant. I can share general information, but I can\'t diagnose or change medication.'**
+  String get aiAssistantWelcome;
+
+  /// No description provided for @aiAssistantInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a message'**
+  String get aiAssistantInputHint;
+
+  /// No description provided for @aiAssistantSendTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get aiAssistantSendTooltip;
+
+  /// No description provided for @aiAssistantEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a message.'**
+  String get aiAssistantEmptyMessage;
+
+  /// No description provided for @aiAssistantRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get aiAssistantRetry;
+
+  /// No description provided for @aiAssistantErrorMissingKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your Gemini API key to the local .env file.'**
+  String get aiAssistantErrorMissingKey;
+
+  /// No description provided for @aiAssistantErrorInvalidKey.
+  ///
+  /// In en, this message translates to:
+  /// **'The Gemini API key is invalid or this model is unavailable to the project.'**
+  String get aiAssistantErrorInvalidKey;
+
+  /// No description provided for @aiAssistantErrorRateLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The Gemini request limit was reached. Try again later.'**
+  String get aiAssistantErrorRateLimit;
+
+  /// No description provided for @aiAssistantErrorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Gemini is temporarily unavailable. Try again later.'**
+  String get aiAssistantErrorServer;
+
+  /// No description provided for @aiAssistantErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect. Check your internet connection and retry.'**
+  String get aiAssistantErrorNetwork;
+
+  /// No description provided for @aiAssistantErrorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The request took too long. Please retry.'**
+  String get aiAssistantErrorTimeout;
+
+  /// No description provided for @aiAssistantErrorInvalidResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant returned an unreadable response. Please retry.'**
+  String get aiAssistantErrorInvalidResponse;
+
+  /// No description provided for @aiAssistantErrorRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'The message could not be sent. Please retry.'**
+  String get aiAssistantErrorRequest;
+
+  /// No description provided for @aiAssistantLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for assistant response'**
+  String get aiAssistantLoading;
 }
 
 class _AppLocalizationsDelegate

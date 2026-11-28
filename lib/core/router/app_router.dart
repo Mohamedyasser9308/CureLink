@@ -1,4 +1,3 @@
-
 import 'package:curelink/core/auth/session_gate.dart';
 import 'package:curelink/core/router/routes_names.dart';
 import 'package:curelink/features/add_medication/data/models/medication_model.dart';
@@ -9,6 +8,7 @@ import 'package:curelink/features/auth/login/cubit/login_cubit.dart';
 import 'package:curelink/features/auth/login/ui/login_screen.dart';
 import 'package:curelink/features/auth/signup/presentation/cubit/signup_cubit.dart';
 import 'package:curelink/features/auth/signup/presentation/signup_page.dart';
+import 'package:curelink/features/chat/presentation/pages/chat_page.dart';
 import 'package:curelink/features/emergency/presentation/pages/emergency_page.dart';
 import 'package:curelink/features/medicine_details/presentation/medicine_details_page.dart';
 import 'package:curelink/features/profile/presentation/pages/complete_profile_page.dart';
@@ -47,6 +47,7 @@ class AppRouter {
     RoutesNames.addMedicine: (_) => const AddMedicinePage(),
 
     RoutesNames.emergency: (_) => const EmergencyPage(),
+    RoutesNames.chat: (_) => const ChatPage(),
   };
 
   static Route<dynamic>? onGenerateRoute(RouteSettings settings) {

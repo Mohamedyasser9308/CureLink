@@ -32,6 +32,8 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+.env
+.env.*
 /functions/node_modules/
 /functions/.npm-cache/
 /cloudflare-worker/node_modules/

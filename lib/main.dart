@@ -8,11 +8,14 @@ import 'package:curelink/core/services/fcm_service.dart';
 import 'package:curelink/core/settings/settings_cubit.dart';
 import 'package:curelink/core/theme/dark_theme.dart';
 import 'package:curelink/core/theme/light_theme.dart';
+import 'package:curelink/features/chat/data/services/gemini_chat_service.dart';
+import 'package:curelink/features/chat/presentation/cubit/chat_cubit.dart';
 import 'package:curelink/features/onboarding/splashpage.dart';
 import 'package:curelink/firebase_options.dart';
 import 'package:curelink/l10n/app_localizations.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -74,6 +77,8 @@ void doseScheduleCallbackDispatcher() {
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  await dotenv.load(fileName: '.env', isOptional: true);
+
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
@@ -106,13 +111,22 @@ Future<void> main() async {
     },
   );
 
+  final chatCubit = ChatCubit(GeminiChatService());
+  String? activeUserId;
   FirebaseAuth.instance.authStateChanges().listen((user) {
+    if (user?.uid != activeUserId) {
+      chatCubit.clearConversation();
+      activeUserId = user?.uid;
+    }
     unawaited(_handleAuthChange(user));
   });
 
   runApp(
-    BlocProvider(
-      create: (_) => SettingsCubit()..loadSettings(),
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => SettingsCubit()..loadSettings()),
+        BlocProvider(create: (_) => chatCubit),
+      ],
       child: const MyApp(),
     ),
   );

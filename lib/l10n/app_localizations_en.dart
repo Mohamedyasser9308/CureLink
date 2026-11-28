@@ -1233,4 +1233,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String sosSeconds(String seconds) {
     return '$seconds seconds';
   }
+
+  @override
+  String get aiAssistantTitle => 'AI Assistant';
+
+  @override
+  String get aiAssistantWelcome =>
+      'Hi! I\'m CureLink\'s health education assistant. I can share general information, but I can\'t diagnose or change medication.';
+
+  @override
+  String get aiAssistantInputHint => 'Type a message';
+
+  @override
+  String get aiAssistantSendTooltip => 'Send message';
+
+  @override
+  String get aiAssistantEmptyMessage => 'Please enter a message.';
+
+  @override
+  String get aiAssistantRetry => 'Retry';
+
+  @override
+  String get aiAssistantErrorMissingKey =>
+      'Add your Gemini API key to the local .env file.';
+
+  @override
+  String get aiAssistantErrorInvalidKey =>
+      'The Gemini API key is invalid or this model is unavailable to the project.';
+
+  @override
+  String get aiAssistantErrorRateLimit =>
+      'The Gemini request limit was reached. Try again later.';
+
+  @override
+  String get aiAssistantErrorServer =>
+      'Gemini is temporarily unavailable. Try again later.';
+
+  @override
+  String get aiAssistantErrorNetwork =>
+      'Could not connect. Check your internet connection and retry.';
+
+  @override
+  String get aiAssistantErrorTimeout =>
+      'The request took too long. Please retry.';
+
+  @override
+  String get aiAssistantErrorInvalidResponse =>
+      'The assistant returned an unreadable response. Please retry.';
+
+  @override
+  String get aiAssistantErrorRequest =>
+      'The message could not be sent. Please retry.';
+
+  @override
+  String get aiAssistantLoading => 'Waiting for assistant response';
 }

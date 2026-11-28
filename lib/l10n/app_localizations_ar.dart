@@ -1231,4 +1231,57 @@ class AppLocalizationsAr extends AppLocalizations {
   String sosSeconds(String seconds) {
     return '$seconds ثانية';
   }
+
+  @override
+  String get aiAssistantTitle => 'المساعد الذكي';
+
+  @override
+  String get aiAssistantWelcome =>
+      'أهلًا! أنا المساعد التثقيفي الصحي من CureLink. أستطيع مشاركة معلومات عامة، لكن لا أستطيع التشخيص أو تغيير الأدوية.';
+
+  @override
+  String get aiAssistantInputHint => 'اكتب رسالة';
+
+  @override
+  String get aiAssistantSendTooltip => 'إرسال الرسالة';
+
+  @override
+  String get aiAssistantEmptyMessage => 'اكتب رسالة أولًا.';
+
+  @override
+  String get aiAssistantRetry => 'إعادة المحاولة';
+
+  @override
+  String get aiAssistantErrorMissingKey =>
+      'أضف مفتاح Gemini إلى ملف .env المحلي.';
+
+  @override
+  String get aiAssistantErrorInvalidKey =>
+      'مفتاح Gemini غير صالح أو أن هذا النموذج غير متاح للمشروع.';
+
+  @override
+  String get aiAssistantErrorRateLimit =>
+      'تم بلوغ حد طلبات Gemini. حاول مرة أخرى لاحقًا.';
+
+  @override
+  String get aiAssistantErrorServer =>
+      'خدمة Gemini غير متاحة مؤقتًا. حاول مرة أخرى لاحقًا.';
+
+  @override
+  String get aiAssistantErrorNetwork =>
+      'تعذر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.';
+
+  @override
+  String get aiAssistantErrorTimeout =>
+      'استغرق الطلب وقتًا طويلًا. حاول مرة أخرى.';
+
+  @override
+  String get aiAssistantErrorInvalidResponse =>
+      'تعذر قراءة رد المساعد. حاول مرة أخرى.';
+
+  @override
+  String get aiAssistantErrorRequest => 'تعذر إرسال الرسالة. حاول مرة أخرى.';
+
+  @override
+  String get aiAssistantLoading => 'بانتظار رد المساعد';
 }
