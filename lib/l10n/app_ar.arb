@@ -1180,8 +1180,7 @@
     }
   }
 },
-"aiAssistantTitle": "المساعد الذكي",
-"aiAssistantWelcome": "أهلًا! أنا المساعد التثقيفي الصحي من CureLink. أستطيع مشاركة معلومات عامة، لكن لا أستطيع التشخيص أو تغيير الأدوية.",
+"aiAssistantTitle": "كورا",
 "aiAssistantInputHint": "اكتب رسالة",
 "aiAssistantSendTooltip": "إرسال الرسالة",
 "aiAssistantEmptyMessage": "اكتب رسالة أولًا.",

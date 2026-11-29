@@ -1,3 +1,4 @@
+import 'package:curelink/features/chat/data/constants/chat_opening_message.dart';
 import 'package:curelink/features/chat/data/models/chat_message.dart';
 import 'package:curelink/features/chat/data/services/gemini_chat_service.dart';
 import 'package:curelink/features/chat/presentation/cubit/chat_cubit.dart';
@@ -17,6 +18,9 @@ class _ChatPageState extends State<ChatPage> {
   final TextEditingController _messageController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
   bool _initialScrollScheduled = false;
+
+  String _appLanguageCode(BuildContext context) =>
+      Localizations.localeOf(context).languageCode == 'ar' ? 'ar' : 'en';
 
   @override
   void didChangeDependencies() {
@@ -44,7 +48,10 @@ class _ChatPageState extends State<ChatPage> {
     }
 
     _messageController.clear();
-    context.read<ChatCubit>().sendMessage(text);
+    context.read<ChatCubit>().sendMessage(
+      text,
+      appLanguageCode: _appLanguageCode(context),
+    );
   }
 
   void _scrollToLatest() {
@@ -77,20 +84,21 @@ class _ChatPageState extends State<ChatPage> {
                 children: [
                   Expanded(
                     child: state.messages.isEmpty
-                        ? Center(
-                            child: Padding(
-                              padding: const EdgeInsets.all(24),
-                              child: ConstrainedBox(
-                                constraints: const BoxConstraints(
-                                  maxWidth: 420,
-                                ),
-                                child: Text(
-                                  l10n.aiAssistantWelcome,
-                                  textAlign: TextAlign.center,
-                                  style: Theme.of(context).textTheme.bodyLarge,
+                        ? ListView(
+                            controller: _scrollController,
+                            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                            children: [
+                              _MessageBubble(
+                                key: const ValueKey('chat-opening-message'),
+                                message: ChatMessage(
+                                  id: 'chat-opening-message',
+                                  role: ChatMessageRole.assistant,
+                                  text: chatOpeningMessageForLanguage(
+                                    _appLanguageCode(context),
+                                  ),
                                 ),
                               ),
-                            ),
+                            ],
                           )
                         : ListView.builder(
                             controller: _scrollController,
@@ -128,7 +136,9 @@ class _ChatPageState extends State<ChatPage> {
                       failure: state.error!,
                       onRetry: state.isLoading
                           ? null
-                          : context.read<ChatCubit>().retryLastMessage,
+                          : () => context.read<ChatCubit>().retryLastMessage(
+                              appLanguageCode: _appLanguageCode(context),
+                            ),
                     ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
@@ -202,15 +212,65 @@ class _MessageBubble extends StatelessWidget {
           color: background,
           borderRadius: BorderRadius.circular(16),
         ),
-        child: SelectableText(
-          message.text,
-          style: Theme.of(
-            context,
-          ).textTheme.bodyMedium?.copyWith(color: foreground),
-        ),
+        child: message.isFromUser
+            ? SelectableText(
+                message.text,
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: foreground),
+              )
+            : SelectableText.rich(
+                _assistantMessageSpan(
+                  message.text,
+                  Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: foreground),
+                ),
+              ),
       ),
     );
   }
+}
+
+TextSpan _assistantMessageSpan(String text, TextStyle? style) {
+  final lines = text.split('\n');
+  final children = <InlineSpan>[];
+  for (var lineIndex = 0; lineIndex < lines.length; lineIndex++) {
+    final line = lines[lineIndex];
+    final bullet = RegExp(r'^(\s*)[-*•]\s+(.*)$').firstMatch(line);
+    if (bullet != null) {
+      children.add(const TextSpan(text: '• '));
+      children.addAll(_assistantInlineSpans(bullet.group(2)!));
+    } else {
+      children.addAll(_assistantInlineSpans(line));
+    }
+    if (lineIndex < lines.length - 1) {
+      children.add(const TextSpan(text: '\n'));
+    }
+  }
+  return TextSpan(style: style, children: children);
+}
+
+List<InlineSpan> _assistantInlineSpans(String text) {
+  final spans = <InlineSpan>[];
+  final boldPattern = RegExp(r'\*\*(.+?)\*\*');
+  var previousEnd = 0;
+  for (final match in boldPattern.allMatches(text)) {
+    if (match.start > previousEnd) {
+      spans.add(TextSpan(text: text.substring(previousEnd, match.start)));
+    }
+    spans.add(
+      TextSpan(
+        text: match.group(1),
+        style: const TextStyle(fontWeight: FontWeight.bold),
+      ),
+    );
+    previousEnd = match.end;
+  }
+  if (previousEnd < text.length || spans.isEmpty) {
+    spans.add(TextSpan(text: text.substring(previousEnd)));
+  }
+  return spans;
 }
 
 class _ChatErrorPanel extends StatelessWidget {

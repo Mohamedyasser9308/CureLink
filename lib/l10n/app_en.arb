@@ -1172,8 +1172,7 @@
     }
   }
 },
-"aiAssistantTitle": "AI Assistant",
-"aiAssistantWelcome": "Hi! I'm CureLink's health education assistant. I can share general information, but I can't diagnose or change medication.",
+"aiAssistantTitle": "Cura",
 "aiAssistantInputHint": "Type a message",
 "aiAssistantSendTooltip": "Send message",
 "aiAssistantEmptyMessage": "Please enter a message.",
