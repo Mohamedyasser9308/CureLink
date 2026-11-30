@@ -1233,11 +1233,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get aiAssistantTitle => 'المساعد الذكي';
-
-  @override
-  String get aiAssistantWelcome =>
-      'أهلًا! أنا المساعد التثقيفي الصحي من CureLink. أستطيع مشاركة معلومات عامة، لكن لا أستطيع التشخيص أو تغيير الأدوية.';
+  String get aiAssistantTitle => 'كورا';
 
   @override
   String get aiAssistantInputHint => 'اكتب رسالة';

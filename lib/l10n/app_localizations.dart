@@ -2417,14 +2417,8 @@ abstract class AppLocalizations {
   /// No description provided for @aiAssistantTitle.
   ///
   /// In en, this message translates to:
-  /// **'AI Assistant'**
+  /// **'Cura'**
   String get aiAssistantTitle;
-
-  /// No description provided for @aiAssistantWelcome.
-  ///
-  /// In en, this message translates to:
-  /// **'Hi! I\'m CureLink\'s health education assistant. I can share general information, but I can\'t diagnose or change medication.'**
-  String get aiAssistantWelcome;
 
   /// No description provided for @aiAssistantInputHint.
   ///

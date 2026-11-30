@@ -1235,11 +1235,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get aiAssistantTitle => 'AI Assistant';
-
-  @override
-  String get aiAssistantWelcome =>
-      'Hi! I\'m CureLink\'s health education assistant. I can share general information, but I can\'t diagnose or change medication.';
+  String get aiAssistantTitle => 'Cura';
 
   @override
   String get aiAssistantInputHint => 'Type a message';
