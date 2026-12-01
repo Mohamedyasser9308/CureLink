@@ -71,4 +71,4 @@ flutter:
     - assets/siren.svg
     - assets/data/egyptian-drugs.json
     - assets/robot.png
-    - .env
+
