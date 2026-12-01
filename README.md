@@ -95,7 +95,6 @@ Child and Older Adult accounts are restricted to the Patient role. Teen / Adult 
 | Other | `shared_preferences`, `table_calendar`, `flutter_svg`, `font_awesome_flutter`, `flutter_dotenv`, `emails_validator` |
 | Testing | `flutter_test`, `fake_cloud_firestore`, `firebase_auth_mocks` |
 
-> `firebase_storage` and `cloud_functions` are listed in `pubspec.yaml`, but the application code does not appear to use them. The old Firebase Functions are retired (see `functions/README.md`); the Cloudflare Worker is the active backend.
 
 ---
 
@@ -315,10 +314,3 @@ App-side improvements: increase test coverage (see [Testing](#testing)), refacto
 
 ---
 
-## Further documentation
-
-- [`docs/notification_and_alarm_flows_ar.md`](docs/notification_and_alarm_flows_ar.md): notification and alarm flows (Arabic)
-- [`docs/medication_reminder_verification.md`](docs/medication_reminder_verification.md): reminder verification
-- [`cloudflare-worker/README.md`](cloudflare-worker/README.md): Worker setup and behavior
-- [`functions/README.md`](functions/README.md): retired Firebase Functions
-- `CureLink_Project_Documentation_Parts_1-3_FINAL_REVIEWED.pdf`: full project report
