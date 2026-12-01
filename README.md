@@ -17,7 +17,7 @@ CureLink is a bilingual (English / Arabic) Flutter app that helps patients manag
 10. [AI assistant](#ai-assistant)
 11. [Known limitations](#known-limitations)
 12. [Roadmap](#roadmap)
-13. [Further documentation](#further-documentation)
+
 
 ---
 
